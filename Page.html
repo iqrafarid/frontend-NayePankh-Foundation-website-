@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NayePankh Foundation – Giving Wings to the Underprivileged</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg2: #F4F6FB;
+  --bg3: #EBF0FA;
+  --surface: #FFFFFF;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --text: #0F1923;
+  --text2: #4A5568;
+  --text3: #8492A6;
+  --navy: #0E2A5A;
+  --navy2: #1A3E7E;
+  --navy3: #2254A8;
+  --gold: #E8A020;
+  --gold2: #F5B535;
+  --gold-bg: rgba(232,160,32,0.1);
+  --green: #10B981;
+  --r: 12px;
+  --r2: 20px;
+  --shadow: 0 2px 16px rgba(14,42,90,0.08);
+  --shadow2: 0 8px 32px rgba(14,42,90,0.12);
+  --nav-bg: rgba(255,255,255,0.95);
+  --nav-border: rgba(0,0,0,0.07);
+}
+[data-theme="dark"] {
+  --bg: #0B1220;
+  --bg2: #111827;
+  --bg3: #1A2235;
+  --surface: #1A2235;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #F1F5FD;
+  --text2: #9AADCC;
+  --text3: #5A7099;
+  --navy: #1A3E7E;
+  --navy2: #2254A8;
+  --navy3: #3069CC;
+  --shadow: 0 2px 16px rgba(0,0,0,0.3);
+  --shadow2: 0 8px 32px rgba(0,0,0,0.4);
+  --nav-bg: rgba(11,18,32,0.97);
+  --nav-border: rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;overflow-x:hidden;line-height:1.6}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:60px;background:var(--nav-bg);border-bottom:1px solid var(--nav-border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;padding:0 5%;gap:24px;transition:background .3s,border-color .3s}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.nav-logo{width:32px;height:32px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-logo svg{width:18px;height:18px;fill:var(--gold)}
+.nav-name{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;color:var(--navy);white-space:nowrap}
+[data-theme="dark"] .nav-name{color:#7AAAF5}
+.nav-links{display:flex;gap:6px;list-style:none;flex:1;justify-content:center}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:.82rem;font-weight:500;padding:6px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--navy);background:var(--bg2)}
+[data-theme="dark"] .nav-links a:hover{color:#7AAAF5}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn-theme{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.btn-theme svg{width:16px;height:16px;fill:var(--text2)}
+.btn-donate-nav{background:var(--gold);color:#1a0f00;padding:7px 18px;border-radius:20px;font-weight:600;font-size:.8rem;text-decoration:none;transition:all .2s;border:none;cursor:pointer;white-space:nowrap}
+.btn-donate-nav:hover{background:var(--gold2);transform:translateY(-1px)}
+.hamburger{display:none;background:none;border:1px solid var(--border2);border-radius:8px;width:34px;height:34px;cursor:pointer;align-items:center;justify-content:center}
+.hamburger svg{width:18px;height:18px;fill:var(--text)}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 5%;z-index:998;flex-direction:column;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{text-decoration:none;color:var(--text2);font-size:.9rem;font-weight:500;padding:10px 12px;border-radius:8px;transition:background .2s,color .2s}
+.mobile-menu a:hover{background:var(--bg2);color:var(--navy)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;padding-top:60px;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,.12),transparent 70%);top:-100px;right:-100px;pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 5%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(232,160,32,.35);border-radius:20px;padding:5px 14px;margin-bottom:20px}
+.hero-tag span{font-size:.72rem;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+h1.hero-title{font-family:'Sora',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;color:#fff;line-height:1.12;margin-bottom:18px}
+h1.hero-title em{font-style:normal;color:var(--gold)}
+.hero-desc{font-size:.95rem;color:rgba(255,255,255,.62);line-height:1.75;margin-bottom:28px;max-width:480px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.btn-primary{background:var(--gold);color:#1a0f00;padding:12px 26px;border-radius:24px;font-weight:600;font-size:.88rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline-white{background:transparent;color:#fff;padding:12px 26px;border-radius:24px;font-weight:500;font-size:.88rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.3);transition:all .2s}
+.btn-outline-white:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.07)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px;text-align:center}
+.hstat-n{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:800;color:var(--gold)}
+.hstat-l{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:2px}
+.hero-right{display:flex;flex-direction:column;gap:14px}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:16px;transition:transform .2s}
+.hero-card:hover{transform:translateX(4px)}
+.hero-card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-card-icon.food{background:rgba(249,115,22,.2)}
+.hero-card-icon.edu{background:rgba(59,130,246,.2)}
+.hero-card-icon.health{background:rgba(16,185,129,.2)}
+.hero-card-icon.cloth{background:rgba(245,158,11,.2)}
+.hero-card-icon svg{width:22px;height:22px}
+.hero-card h4{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:2px}
+.hero-card p{font-size:.75rem;color:rgba(255,255,255,.5)}
+.hc-badge{margin-left:auto;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.25);border-radius:20px;padding:3px 10px;font-size:.68rem;font-weight:600;color:#10B981;white-space:nowrap;flex-shrink:0}
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--navy2);padding:0}
+.stats-bar-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.sbi{text-align:center;padding:20px 16px;border-right:1px solid rgba(255,255,255,.07)}
+.sbi:last-child{border-right:none}
+.sbi-n{font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold)}
+.sbi-l{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:3px}
+
+/* ── SHARED ── */
+section{padding:72px 5%}
+.container{max-width:1200px;margin:0 auto}
+.s-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.s-title{font-family:'Sora',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:var(--text);line-height:1.2;margin-bottom:12px}
+.s-desc{color:var(--text2);font-size:.93rem;line-height:1.75;max-width:540px}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-creds{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.cred-item{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:.82rem;color:var(--text2)}
+.cred-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.quote-card{background:var(--navy);border-radius:16px;padding:28px}
+.quote-card blockquote{font-family:'Sora',sans-serif;font-size:1rem;font-style:italic;line-height:1.7;color:rgba(255,255,255,.85);margin-bottom:20px;border-left:3px solid var(--gold);padding-left:16px}
+.quote-author{display:flex;align-items:center;gap:12px}
+.qa-av{width:40px;height:40px;border-radius:50%;background:var(--navy2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:.9rem;flex-shrink:0}
+.qa-name{font-weight:600;font-size:.88rem;color:#fff}
+.qa-role{font-size:.75rem;color:rgba(255,255,255,.5)}
+.media-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.media-badge{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:6px 14px;font-size:.75rem;font-weight:600;color:var(--text2)}
+
+/* ── IMPACT CARDS ── */
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.impact-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:24px;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.impact-card:hover{transform:translateY(-5px);box-shadow:var(--shadow2)}
+.ic-bar{position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px}
+.ic-bar.food{background:linear-gradient(90deg,#F97316,#EF4444)}
+.ic-bar.edu{background:linear-gradient(90deg,#3B82F6,#6366F1)}
+.ic-bar.health{background:linear-gradient(90deg,#10B981,#059669)}
+.ic-bar.cloth{background:linear-gradient(90deg,#F59E0B,#D97706)}
+.ic-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ic-icon svg{width:22px;height:22px}
+.ic-icon.food{background:rgba(249,115,22,.1)}
+.ic-icon.edu{background:rgba(59,130,246,.1)}
+.ic-icon.health{background:rgba(16,185,129,.1)}
+.ic-icon.cloth{background:rgba(245,158,11,.1)}
+.impact-card h3{font-family:'Sora',sans-serif;font-size:.98rem;font-weight:700;margin-bottom:8px}
+.impact-card p{font-size:.82rem;color:var(--text2);line-height:1.65}
+.ic-badge{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:.7rem;font-weight:600;color:var(--text2);margin-top:12px}
+.ic-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+/* ── HOW WE WORK ── */
+.how-section{background:var(--bg2)}
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;position:relative}
+.steps-row::before{content:'';position:absolute;top:24px;left:calc(12.5% + 12px);right:calc(12.5% + 12px);height:1px;background:var(--border2);z-index:0}
+.step{text-align:center;padding:0 12px;position:relative;z-index:1}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:2px solid var(--bg2)}
+.step h3{font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:8px}
+.step p{font-size:.8rem;color:var(--text2);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:24px}
+.tc-quote{font-size:.85rem;color:var(--text2);line-height:1.7;font-style:italic;margin-bottom:18px;position:relative;padding-top:24px}
+.tc-quote::before{content:'\201C';position:absolute;top:-4px;left:0;font-size:2.8rem;color:var(--gold);font-family:'Sora',sans-serif;line-height:1}
+.tc-author{display:flex;align-items:center;gap:10px}
+.tc-av{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.tc-name{font-size:.84rem;font-weight:600}
+.tc-role{font-size:.72rem;color:var(--text3)}
+
+/* ── VOLUNTEER CTA ── */
+.vcta{background:var(--navy);border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.vcta h2{font-family:'Sora',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:#fff;max-width:460px;line-height:1.3}
+.vcta p{color:rgba(255,255,255,.55);margin-top:8px;font-size:.88rem}
+
+/* ── FORM ── */
+.form-section{background:var(--bg2)}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:40px;max-width:640px;margin:40px auto 0;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:.78rem;font-weight:600;color:var(--text2)}
+.fg input,.fg select,.fg textarea{background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:10px 13px;font-size:.88rem;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(34,84,168,.12)}
+.fg textarea{resize:vertical;min-height:88px}
+.form-submit{width:100%;background:var(--navy);color:#fff;padding:13px;border:none;border-radius:24px;font-family:'Sora',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:6px;transition:all .2s}
+.form-submit:hover{background:var(--navy2);transform:translateY(-1px)}
+.form-success{display:none;text-align:center;padding:20px;color:var(--green);font-weight:600;font-size:.92rem}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.team-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:24px;text-align:center;transition:transform .25s}
+.team-card:hover{transform:translateY(-4px)}
+.team-av{width:60px;height:60px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800}
+.team-name{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:3px}
+.team-role{font-size:.76rem;color:var(--text3)}
+
+/* ── DONATE ── */
+.donate-section{background:var(--bg2)}
+.donate-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:40px}
+.amt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.amt-btn{background:var(--bg);border:1.5px solid var(--border2);border-radius:10px;padding:11px;text-align:center;cursor:pointer;font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);transition:all .2s}
+.amt-btn:hover,.amt-btn.active{background:var(--navy);border-color:var(--navy);color:var(--gold)}
+.impact-msg{font-size:.82rem;color:var(--text2);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px;min-height:40px;line-height:1.55}
+.donate-row{display:flex;gap:10px}
+.donate-row input{flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--text);outline:none;transition:border-color .2s}
+.donate-row input:focus{border-color:var(--navy3)}
+.btn-donate-main{background:var(--gold);color:#1a0f00;padding:10px 22px;border:none;border-radius:24px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-donate-main:hover{background:var(--gold2)}
+.trust-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.trust-item{display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--text3)}
+.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+.impact-list{display:flex;flex-direction:column;gap:8px}
+.impact-row{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+.ir-icon{width:34px;height:34px;border-radius:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+.ir-strong{font-weight:700;font-size:.9rem;display:block}
+.ir-desc{font-size:.76rem;color:var(--text2)}
+
+/* ── FAQ ── */
+.faq-section{background:var(--bg)}
+.faq-list{max-width:680px;margin:32px auto 0;display:flex;flex-direction:column;gap:8px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;cursor:pointer;font-weight:600;font-size:.9rem;user-select:none;gap:12px}
+.faq-q svg{width:18px;height:18px;fill:var(--text3);transition:transform .25s;flex-shrink:0}
+.faq-item.open .faq-q svg{transform:rotate(45deg);fill:var(--gold)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;font-size:.84rem;color:var(--text2);line-height:1.7;padding:0 20px}
+.faq-item.open .faq-a{max-height:200px;padding:0 20px 16px}
+
+/* ── EVENTS ── */
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.event-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:transform .25s}
+.event-card:hover{transform:translateY(-4px)}
+.event-date-bar{background:var(--navy);padding:14px 20px;display:flex;align-items:center;gap:12px}
+.event-date-big{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;color:var(--gold);line-height:1}
+.event-date-right{display:flex;flex-direction:column}
+.event-month{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+.event-year{font-size:.7rem;color:rgba(255,255,255,.4)}
+.event-body{padding:16px 20px}
+.event-tag{display:inline-block;background:var(--gold-bg);color:var(--gold);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.event-title{font-family:'Sora',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.event-meta{font-size:.76rem;color:var(--text3);display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.event-meta svg{width:13px;height:13px;fill:var(--text3)}
+.btn-rsvp{background:var(--navy);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:.75rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-rsvp:hover{background:var(--navy3)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;max-width:800px;margin-left:auto;margin-right:auto}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:24px}
+.cc-icon{width:40px;height:40px;background:rgba(14,42,90,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+[data-theme="dark"] .cc-icon{background:rgba(122,170,245,.1)}
+.cc-icon svg{width:20px;height:20px;fill:var(--navy2)}
+[data-theme="dark"] .cc-icon svg{fill:#7AAAF5}
+.cc-label{font-weight:700;font-size:.88rem;margin-bottom:4px}
+.cc-value{font-size:.82rem;color:var(--text2);text-decoration:none}
+.cc-value:hover{color:var(--navy3)}
+
+/* ── FOOTER ── */
+footer{background:#07111F;color:rgba(255,255,255,.6);padding:52px 5% 28px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.footer-brand-name{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.footer-brand-name svg{width:18px;height:18px;fill:var(--gold)}
+.footer-brand-desc{font-size:.8rem;line-height:1.75;max-width:240px}
+.social-row{display:flex;gap:8px;margin-top:16px}
+.soc-btn{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:border-color .2s,background .2s}
+.soc-btn svg{width:14px;height:14px;fill:rgba(255,255,255,.45);transition:fill .2s}
+.soc-btn:hover{border-color:var(--gold);background:rgba(232,160,32,.12)}
+.soc-btn:hover svg{fill:var(--gold)}
+footer h5{font-family:'Sora',sans-serif;font-weight:700;font-size:.8rem;color:rgba(255,255,255,.7);margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+footer ul li a{color:rgba(255,255,255,.38);text-decoration:none;font-size:.8rem;transition:color .2s}
+footer ul li a:hover{color:var(--gold)}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.75rem}
+
+/* ── BACK TO TOP ── */
+.back-top{position:fixed;bottom:24px;right:24px;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(14,42,90,.35);transition:all .25s;opacity:0;pointer-events:none;z-index:200}
+.back-top.visible{opacity:1;pointer-events:all}
+.back-top:hover{transform:translateY(-3px);background:var(--navy3)}
+.back-top svg{width:18px;height:18px;fill:#fff}
+
+/* ── FADE IN ── */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .about-grid,.donate-grid{grid-template-columns:1fr}
+  .impact-grid,.steps-row,.testi-grid,.team-grid,.events-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .stats-bar-inner{grid-template-columns:repeat(2,1fr)}
+  .steps-row::before{display:none}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .impact-grid,.testi-grid,.team-grid,.events-grid,.form-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .vcta{flex-direction:column;text-align:center}
+  .amt-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 3.5 1.8 6.6 4.5 8.4L12 22l5.5-1.6C20.2 18.6 22 15.5 22 12c0-5.5-4.5-10-10-10zm0 2l2 5H10l2-5zm-6.5 7h13c.3 1 .5 1.9.5 3 0 3-1.7 5.7-4.3 7.2L12 20l-2.7-.8C6.7 17.7 5 15 5 12c0-1.1.2-2 .5-3z"/></svg>
+    </div>
+    <span class="nav-name">NayePankh</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Our Work</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-theme" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">
+      <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    </button>
+    <a href="#donate" class="btn-donate-nav">Donate Now</a>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#impact" onclick="toggleMenu()">Our Work</a>
+  <a href="#events" onclick="toggleMenu()">Events</a>
+  <a href="#volunteer" onclick="toggleMenu()">Volunteer</a>
+  <a href="#team" onclick="toggleMenu()">Team</a>
+  <a href="#donate" onclick="toggleMenu()">Donate</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="dot"></span>
+        <span>UP Govt. Registered &nbsp;·&nbsp; 80G &nbsp;·&nbsp; 12A &nbsp;·&nbsp; NITI Aayog</span>
+      </div>
+      <h1 class="hero-title">It's that easy to<br>bring a <em>smile</em> on<br>their faces</h1>
+      <p class="hero-desc">NayePankh Foundation is one of India's largest student-led NGOs — providing food, education, sanitary products, and clothing to those who need it most since 2021.</p>
+      <div class="hero-btns">
+        <a href="#donate" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          Donate Now
+        </a>
+        <a href="#register" class="btn-outline-white">Volunteer With Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n" data-target="200000">0</div><div class="hstat-l">People helped</div></div>
+        <div class="hstat"><div class="hstat-n" data-target="30000">0</div><div class="hstat-l">Interns trained</div></div>
+        <div class="hstat"><div class="hstat-n" data-target="5">0</div><div class="hstat-l">Years of service</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-icon food">
+          <svg viewBox="0 0 24 24" fill="rgba(249,115,22,0.9)"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg>
+        </div>
+        <div><h4>Food Distribution</h4><p>2 Lakh+ meals served across UP</p></div>
+        <span class="hc-badge">Active</span>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon edu">
+          <svg viewBox="0 0 24 24" fill="rgba(59,130,246,0.9)"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+        </div>
+        <div><h4>Education for All</h4><p>Free tutoring & school supplies</p></div>
+        <span class="hc-badge">Active</span>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon health">
+          <svg viewBox="0 0 24 24" fill="rgba(16,185,129,0.9)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        </div>
+        <div><h4>Hygiene &amp; Health</h4><p>Sanitary products &amp; awareness</p></div>
+        <span class="hc-badge">Active</span>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon cloth">
+          <svg viewBox="0 0 24 24" fill="rgba(245,158,11,0.9)"><path d="M16 6l-4 4-4-4-4 4v3h2v7h12v-7h2V10l-4-4zM7 19v-7H5v-1.17l3-3 3 3 1-1-1-1-1-1 3-3 3 3v1.17h-2V19H7z"/></svg>
+        </div>
+        <div><h4>Clothing Drives</h4><p>Warm clothes for every family</p></div>
+        <span class="hc-badge">Winter drive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="sbi"><div class="sbi-n">2 Lakh+</div><div class="sbi-l">Underprivileged people helped</div></div>
+    <div class="sbi"><div class="sbi-n">30,000+</div><div class="sbi-l">Interns trained</div></div>
+    <div class="sbi"><div class="sbi-n">5+</div><div class="sbi-l">Years of service</div></div>
+    <div class="sbi"><div class="sbi-n">3+</div><div class="sbi-l">Cities covered</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container fade-in">
+    <div class="about-grid">
+      <div>
+        <div class="s-label">Our Story</div>
+        <h2 class="s-title">Born in a crisis,<br>built by students</h2>
+        <p class="s-desc">In 2020, when COVID-19 struck India, a group of high-school students from Kanpur refused to wait. They organised food drives, distributed essentials, and never stopped. On 28 March 2021, NayePankh Foundation was officially registered.</p>
+        <p class="s-desc" style="margin-top:12px">Today we are one of India's largest student-led NGOs — featured in The Pioneer, Dainik Jagran, and Hindustan.</p>
+        <div class="about-creds">
+          <div class="cred-item"><span class="cred-dot"></span> UP Government registered NGO</div>
+          <div class="cred-item"><span class="cred-dot"></span> 80G &amp; 12A tax exemption certified</div>
+          <div class="cred-item"><span class="cred-dot"></span> NITI Aayog affiliated</div>
+        </div>
+        <div class="media-badges">
+          <span class="media-badge">The Pioneer</span>
+          <span class="media-badge">Dainik Jagran</span>
+          <span class="media-badge">Hindustan</span>
+        </div>
+      </div>
+      <div>
+        <div class="quote-card">
+          <blockquote>"If we all do something, then together there is no problem that we cannot solve!"</blockquote>
+          <div class="quote-author">
+            <div class="qa-av">P</div>
+            <div>
+              <div class="qa-name">Prashant Shukla</div>
+              <div class="qa-role">Founder &amp; President, NayePankh Foundation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" style="background:var(--bg2)">
+  <div class="container fade-in">
+    <div class="s-label">Initiatives</div>
+    <h2 class="s-title">Four pillars of change</h2>
+    <p class="s-desc">Every drive is powered by your generosity and our volunteers' dedication.</p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="ic-bar food"></div>
+        <div class="ic-icon food"><svg viewBox="0 0 24 24" fill="#F97316"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg></div>
+        <h3>Food Distribution</h3>
+        <p>Hot meals and food packages for underprivileged families, street children, and stray animals across Kanpur, Ghaziabad, and beyond.</p>
+        <span class="ic-badge"><span class="ic-badge-dot"></span> Ongoing campaign</span>
+      </div>
+      <div class="impact-card">
+        <div class="ic-bar edu"></div>
+        <div class="ic-icon edu"><svg viewBox="0 0 24 24" fill="#3B82F6"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></div>
+        <h3>Education for All</h3>
+        <p>Free tutoring, stationery, and school supplies to children who cannot afford formal education. Knowledge is the greatest gift.</p>
+        <span class="ic-badge"><span class="ic-badge-dot"></span> Active programme</span>
+      </div>
+      <div class="impact-card">
+        <div class="ic-bar health"></div>
+        <div class="ic-icon health"><svg viewBox="0 0 24 24" fill="#10B981"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+        <h3>Hygiene &amp; Health</h3>
+        <p>Free sanitary napkins and awareness drives for women and girls — fighting stigma and ensuring dignity for every woman in India.</p>
+        <span class="ic-badge"><span class="ic-badge-dot"></span> Women's initiative</span>
+      </div>
+      <div class="impact-card">
+        <div class="ic-bar cloth"></div>
+        <div class="ic-icon cloth"><svg viewBox="0 0 24 24" fill="#F59E0B"><path d="M16 6l-4 4-4-4-4 4v3h2v7h12v-7h2V10l-4-4z"/></svg></div>
+        <h3>Clothing Drives</h3>
+        <p>Collecting and distributing clean clothing to underprivileged families, especially during winter when warmth is a matter of survival.</p>
+        <span class="ic-badge" style="color:#3B82F6"><span class="ic-badge-dot" style="background:#3B82F6"></span> Winter drive active</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section id="howwework">
+  <div class="container fade-in how-section" style="background:transparent;padding:0">
+    <div class="s-label">The Process</div>
+    <h2 class="s-title">How every rupee becomes a smile</h2>
+    <div class="steps-row">
+      <div class="step"><div class="step-num">1</div><h3>You donate or volunteer</h3><p>Give your time, skills, or financial support. Every contribution has a direct impact.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>We plan a drive</h3><p>Our team identifies critical needs and plans targeted food, clothes, or awareness drives.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Volunteers execute</h3><p>Our student volunteers hit the ground, distribute resources, and document the impact.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>You see the impact</h3><p>We share photos, stories, and reports so every donor knows what their contribution achieved.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" style="background:var(--bg2)">
+  <div class="container fade-in">
+    <div class="s-label">Upcoming Drives</div>
+    <h2 class="s-title">Events &amp; campaigns</h2>
+    <p class="s-desc">Join us on the ground. Every hand matters.</p>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-date-bar">
+          <div class="event-date-big">15</div>
+          <div class="event-date-right"><span class="event-month">July</span><span class="event-year">2026</span></div>
+        </div>
+        <div class="event-body">
+          <span class="event-tag">Food Drive</span>
+          <div class="event-title">Kanpur Monthly Food Distribution</div>
+          <div class="event-meta"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Kanpur, UP</div>
+          <button class="btn-rsvp">RSVP Now</button>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date-bar">
+          <div class="event-date-big">22</div>
+          <div class="event-date-right"><span class="event-month">July</span><span class="event-year">2026</span></div>
+        </div>
+        <div class="event-body">
+          <span class="event-tag">Education</span>
+          <div class="event-title">Free Tuition Camp — Ghaziabad</div>
+          <div class="event-meta"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Ghaziabad, UP</div>
+          <button class="btn-rsvp">RSVP Now</button>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date-bar">
+          <div class="event-date-big">05</div>
+          <div class="event-date-right"><span class="event-month">Aug</span><span class="event-year">2026</span></div>
+        </div>
+        <div class="event-body">
+          <span class="event-tag">Hygiene</span>
+          <div class="event-title">Sanitary Napkin Awareness Drive</div>
+          <div class="event-meta"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Kanpur, UP</div>
+          <button class="btn-rsvp">RSVP Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container fade-in">
+    <div class="s-label">Voices of Change</div>
+    <h2 class="s-title">What our volunteers say</h2>
+    <div class="testi-grid">
+      <div class="tc">
+        <div class="tc-quote">I had a great opportunity to work with NayePankh Foundation. My mother and I prepared aloo puri to serve to people who find it difficult to manage food. Connecting with people with similar intentions is a great experience.</div>
+        <div class="tc-author"><div class="tc-av">V</div><div><div class="tc-name">Vidisha Saxena</div><div class="tc-role">Volunteer, NayePankh Foundation</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-quote">Being part of this foundation as an intern was life-changing. I learned not just coding and design skills, but how technology can directly serve humanity. The team is incredibly passionate and mission-driven.</div>
+        <div class="tc-author"><div class="tc-av">A</div><div><div class="tc-name">Arjun Mehta</div><div class="tc-role">Tech Intern, Batch 2024</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-quote">NayePankh is proof that you don't need to wait to grow up to make a difference. These students inspire me every single day. The sanitary napkin drive changed how an entire community thinks about women's health.</div>
+        <div class="tc-author"><div class="tc-av">P</div><div><div class="tc-name">Priya Sharma</div><div class="tc-role">Community Supporter, Kanpur</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER CTA -->
+<section id="volunteer" style="background:var(--bg2)">
+  <div class="container fade-in">
+    <div class="vcta">
+      <div>
+        <h2>Ready to make a difference?</h2>
+        <p>Join 30,000+ students who have already volunteered. Get a verified internship certificate and real-world experience.</p>
+      </div>
+      <a href="#register" class="btn-primary" style="font-size:.95rem;padding:14px 32px">Join our team &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER FORM -->
+<section id="register" class="form-section">
+  <div class="container fade-in" style="text-align:center">
+    <div class="s-label" style="text-align:center">Get Involved</div>
+    <h2 class="s-title" style="text-align:center">Volunteer registration</h2>
+    <p class="s-desc" style="text-align:center;margin:0 auto 0">Fill in your details and we will reach out within 24 hours with your internship details.</p>
+    <div class="form-card">
+      <div class="form-grid" id="regForm">
+        <div class="fg"><label>First name *</label><input type="text" placeholder="Priya"></div>
+        <div class="fg"><label>Last name *</label><input type="text" placeholder="Sharma"></div>
+        <div class="fg"><label>Email *</label><input type="email" placeholder="priya@email.com"></div>
+        <div class="fg"><label>Phone *</label><input type="tel" placeholder="+91 XXXXXXXXXX"></div>
+        <div class="fg"><label>City</label><input type="text" placeholder="Kanpur"></div>
+        <div class="fg"><label>Internship track *</label>
+          <select>
+            <option value="">Select track</option>
+            <option>Front end development</option>
+            <option>Full stack development</option>
+            <option>Web development</option>
+            <option>Artificial intelligence</option>
+            <option>Content writing</option>
+            <option>Social media marketing</option>
+            <option>On-ground volunteer</option>
+          </select>
+        </div>
+        <div class="fg full"><label>Why do you want to volunteer? (optional)</label><textarea placeholder="Tell us a little about yourself and your motivation..."></textarea></div>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Submit Registration</button>
+      <div class="form-success" id="formSuccess">Registration received — we will be in touch within 24 hours. Welcome to the NayePankh family!</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container fade-in">
+    <div class="s-label">The People</div>
+    <h2 class="s-title">The faces behind the mission</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-av" style="background:var(--navy)">P</div>
+        <div class="team-name">Prashant Shukla</div>
+        <div class="team-role">Founder &amp; President</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:#B45309">S</div>
+        <div class="team-name">Sanjana Verma</div>
+        <div class="team-role">Head of Operations</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:#065F46">R</div>
+        <div class="team-name">Rahul Mishra</div>
+        <div class="team-role">Tech Lead</div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:#5B21B6">A</div>
+        <div class="team-name">Ananya Singh</div>
+        <div class="team-role">Communications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate" class="donate-section">
+  <div class="container fade-in">
+    <div class="donate-grid">
+      <div>
+        <div class="s-label">Support the Cause</div>
+        <h2 class="s-title">Your donation creates real change</h2>
+        <p class="s-desc">Every rupee goes directly to food, education, and hygiene drives. No administrative overhead. Just impact.</p>
+        <div style="margin-top:20px">
+          <div style="font-size:.75rem;font-weight:600;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Select amount</div>
+          <div class="amt-grid">
+            <button class="amt-btn" onclick="setAmt(this,100)">&#8377;100</button>
+            <button class="amt-btn active" onclick="setAmt(this,500)">&#8377;500</button>
+            <button class="amt-btn" onclick="setAmt(this,1000)">&#8377;1,000</button>
+            <button class="amt-btn" onclick="setAmt(this,2500)">&#8377;2,500</button>
+            <button class="amt-btn" onclick="setAmt(this,5000)">&#8377;5,000</button>
+            <button class="amt-btn" onclick="setAmt(this,0)">Custom</button>
+          </div>
+          <div class="impact-msg" id="impactMsg">&#8377;500 provides a complete school kit for one child.</div>
+          <div class="donate-row">
+            <input type="number" id="donateAmt" value="500" placeholder="Amount in &#8377;">
+            <button class="btn-donate-main" onclick="donate()">Donate Now</button>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item"><span class="trust-dot"></span> 80G tax exempt</span>
+            <span class="trust-item"><span class="trust-dot"></span> Secure payment</span>
+            <span class="trust-item"><span class="trust-dot"></span> UP Govt. verified</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;margin-bottom:16px">Your impact at a glance</h3>
+        <div class="impact-list">
+          <div class="impact-row"><div class="ir-icon">&#127857;</div><div><span class="ir-strong">&#8377;100</span><span class="ir-desc">= 1 nutritious meal for a family</span></div></div>
+          <div class="impact-row"><div class="ir-icon">&#128218;</div><div><span class="ir-strong">&#8377;500</span><span class="ir-desc">= School kit for one child</span></div></div>
+          <div class="impact-row"><div class="ir-icon">&#128085;</div><div><span class="ir-strong">&#8377;1,000</span><span class="ir-desc">= Winter clothes for 2 children</span></div></div>
+          <div class="impact-row"><div class="ir-icon">&#127979;</div><div><span class="ir-strong">&#8377;5,000</span><span class="ir-desc">= Fund a full community drive</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <div class="container fade-in" style="text-align:center">
+    <div class="s-label" style="text-align:center">FAQ</div>
+    <h2 class="s-title" style="text-align:center">Common questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I get an 80G tax exemption certificate?<svg viewBox="0 0 24 24"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="faq-a">After your donation is processed, we email you an 80G certificate automatically. This can be used to claim a deduction under Section 80G of the Income Tax Act when filing your returns.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I register as an intern or volunteer?<svg viewBox="0 0 24 24"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="faq-a">Fill in the volunteer registration form on this page. Select your preferred internship track — from tech to on-ground volunteering. Our team will reach out within 24 hours with your tasks and onboarding details.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do volunteers receive a certificate?<svg viewBox="0 0 24 24"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="faq-a">Yes. All interns and volunteers who complete their engagement receive a verified completion certificate from NayePankh Foundation, issued by the organisation under its registered credentials.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is NayePankh Foundation a registered NGO?<svg viewBox="0 0 24 24"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="faq-a">Yes. NayePankh Foundation is registered with the Government of Uttar Pradesh and holds 80G and 12A certifications under the Income Tax Act. It is also affiliated with NITI Aayog, the Government of India's policy body.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Where does the money go?<svg viewBox="0 0 24 24"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="faq-a">100% of donations go directly to food, education, clothing, and hygiene drives. We publish annual transparency reports detailing fund utilisation. You can request a copy by emailing us at contact@nayepankh.com.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I organise a drive in my city?<svg viewBox="0 0 24 24"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="faq-a">Absolutely. If you want to organise a food drive, clothing collection, or awareness campaign in your city, reach out to us at contact@nayepankh.com. We will guide you with logistics, materials, and branding support.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg2)">
+  <div class="container fade-in" style="text-align:center">
+    <div class="s-label" style="text-align:center">Get in Touch</div>
+    <h2 class="s-title" style="text-align:center">We would love to hear from you</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="cc-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <div class="cc-label">Email us</div>
+        <a href="mailto:contact@nayepankh.com" class="cc-value">contact@nayepankh.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <div class="cc-label">Call us</div>
+        <a href="tel:+918318500748" class="cc-value">+91 83185 00748</a>
+      </div>
+      <div class="contact-card">
+        <div class="cc-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div class="cc-label">Find us</div>
+        <p class="cc-value">Kanpur, Uttar Pradesh, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 3.5 1.8 6.6 4.5 8.4L12 22l5.5-1.6C20.2 18.6 22 15.5 22 12c0-5.5-4.5-10-10-10z"/></svg>
+        NayePankh Foundation
+      </div>
+      <p class="footer-brand-desc">A UP Government-registered NGO working to uplift the underprivileged through food, education, hygiene, and clothing drives. Join us in building a better India.</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/nayepankhfoundation" class="soc-btn" target="_blank" rel="noopener" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/nayepankh" class="soc-btn" target="_blank" rel="noopener" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@nayepankhfoundation" class="soc-btn" target="_blank" rel="noopener" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/nayepankhfoundation" class="soc-btn" target="_blank" rel="noopener" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M17 2v4h-2c-.69 0-1 .81-1 1.5V10h3l-.5 4H14v8h-4v-8H8v-4h2V7c0-2.21 1.79-4 4-4h3z"/></svg>
+        </a>
+        <a href="https://twitter.com/nayepankh" class="soc-btn" target="_blank" rel="noopener" title="Twitter / X">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h5>Quick links</h5>
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#impact">Our work</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#donate">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Initiatives</h5>
+      <ul>
+        <li><a href="#impact">Food distribution</a></li>
+        <li><a href="#impact">Education drive</a></li>
+        <li><a href="#impact">Hygiene campaign</a></li>
+        <li><a href="#impact">Clothing drive</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Info</h5>
+      <ul>
+        <li><a href="https://nayepankh.com/our-certificates" target="_blank">Certificates</a></li>
+        <li><a href="https://nayepankh.com/newspaper-recognition" target="_blank">Media coverage</a></li>
+        <li><a href="https://nayepankh.com/terms-and-conditions" target="_blank">Terms</a></li>
+        <li><a href="https://nayepankh.com/privacy-policy" target="_blank">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 NayePankh Foundation. All rights reserved. &nbsp;|&nbsp; contact@nayepankh.com</span>
+    <span>Made with love by student volunteers</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<script>
+// Theme toggle
+const html = document.documentElement;
+const themeIcon = document.getElementById('themeIcon');
+const sunPath = 'M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2v-2H2v2zm18 0h2v-2h-2v2zM11 2v2h2V2h-2zm0 18v2h2v-2h-2zM5.99 4.58l-1.42 1.42 1.42 1.41 1.41-1.41-1.41-1.42zm12.02 12.01l-1.41-1.41-1.41 1.41 1.41 1.42 1.41-1.42zM5.99 19.42l1.41-1.41-1.41-1.42-1.42 1.42 1.42 1.41zm12.02-14.83l-1.42-1.42-1.41 1.42 1.41 1.41 1.42-1.41z';
+const moonPath = 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z';
+
+function toggleTheme() {
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeIcon.querySelector('path').setAttribute('d', isDark ? moonPath : sunPath);
+}
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.getAttribute('data-target'));
+  const dur = 1600;
+  const start = Date.now();
+  const tick = () => {
+    const p = Math.min((Date.now() - start) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(e * target);
+    if (target >= 10000) {
+      el.textContent = val >= 1000 ? Math.round(val/1000) + 'K+' : val;
+    } else {
+      el.textContent = val + (p >= 1 ? '+' : '');
+    }
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+let countersRan = false;
+
+// Intersection observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+// Counter observer
+const heroObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !countersRan) {
+      countersRan = true;
+      document.querySelectorAll('[data-target]').forEach(animateCounter);
+    }
+  });
+}, { threshold: 0.3 });
+
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) heroObs.observe(heroStats);
+
+// Back to top
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// Donate amounts
+const impacts = {
+  100: '&#8377;100 provides 1 nutritious meal to an underprivileged family.',
+  500: '&#8377;500 provides a complete school kit for one child.',
+  1000: '&#8377;1,000 buys warm winter clothes for 2 children.',
+  2500: '&#8377;2,500 sponsors a full-day community awareness drive.',
+  5000: '&#8377;5,000 funds an entire food + clothing distribution event.',
+  0: 'Enter your preferred amount below.'
+};
+
+function setAmt(btn, amt) {
+  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('impactMsg').innerHTML = impacts[amt] || impacts[500];
+  if (amt > 0) document.getElementById('donateAmt').value = amt;
+}
+
+function donate() {
+  const amt = document.getElementById('donateAmt').value;
+  if (!amt || amt < 1) { alert('Please enter a valid amount.'); return; }
+  alert('Thank you! You are about to donate \u20B9' + amt + ' to NayePankh Foundation.\n\nYou will receive an 80G tax exemption certificate via email.\n\nRedirecting to payment gateway...');
+}
+
+// Form
+function submitForm() {
+  document.getElementById('regForm').style.display = 'none';
+  document.querySelector('.form-submit').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// FAQ
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
